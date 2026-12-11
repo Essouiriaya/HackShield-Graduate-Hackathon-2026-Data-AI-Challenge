@@ -1,9 +1,36 @@
 
+import re
+
 from app.models.claim import Claim
 from app.models.evidence import (
     ConsistencyAnalysis,
     EvidenceStore
 )
+
+
+def extract_amount(value: str):
+    """Extract a numeric amount and currency from text."""
+
+    match = re.search(
+        r"(\d+(?:[.,]\d{1,2})?)\s*(EUR|€|USD|\$|MAD)?",
+        value,
+        re.IGNORECASE
+    )
+
+    if not match:
+        return None, None
+
+    amount = float(match.group(1).replace(",", "."))
+    currency = match.group(2)
+
+    if currency:
+        currency = currency.upper()
+        if currency == "€":
+            currency = "EUR"
+        elif currency == "$":
+            currency = "USD"
+
+    return amount, currency
 
 
 def check_consistency(
@@ -12,87 +39,57 @@ def check_consistency(
 ) -> ConsistencyAnalysis:
 
     issues = []
-
-    pdf_amounts = []
-    pdf_dates = []
-
-    for evidence in store.evidences:
-
-        attributes = evidence.attributes or {}
-
-        if evidence.source_type == "pdf":
-
-            amount = attributes.get("amount_eur")
-
-            if isinstance(amount, (int, float)):
-                pdf_amounts.append(
-                    (float(amount), evidence.evidence_id)
-                )
-
-            document_date = attributes.get("document_date")
-
-            if isinstance(document_date, str):
-                pdf_dates.append(
-                    (document_date, evidence.evidence_id)
-                )
-
-    # Compare declared amount with document amount.
+    comparable_amounts = []
 
     declared_amount = float(
         claim.incident.estimated_amount_eur
     )
 
-    for amount, evidence_id in pdf_amounts:
+    for evidence in store.evidences:
+
+        if evidence.source_type != "pdf":
+            continue
+
+        attributes = evidence.attributes or {}
+        label = str(attributes.get("label", "")).lower()
+
+        # Only compare entities explicitly classified as repair costs.
+        if label != "repair cost":
+            continue
+
+        amount, currency = extract_amount(evidence.claim)
+
+        if amount is None:
+            continue
+
+        # The claim amount is expressed in EUR.
+        if currency not in (None, "EUR"):
+            continue
+
+        comparable_amounts.append(evidence)
 
         if abs(amount - declared_amount) > 0.01:
-
             issues.append(
                 f"Declared amount ({declared_amount:.2f} EUR) "
-                f"differs from extracted amount "
-                f"({amount:.2f} EUR), evidence: {evidence_id}."
+                f"differs from extracted repair cost "
+                f"({amount:.2f} EUR). "
+                f"Source: {evidence.source_ref}, "
+                f"evidence: {evidence.evidence_id}. "
+                f"Manual verification is recommended."
             )
-
-    # Compare incident date with extracted document date.
-
-    declared_date = claim.incident.date.isoformat()
-
-    for date_value, evidence_id in pdf_dates:
-
-        if date_value[:10] != declared_date:
-
-            issues.append(
-                f"Declared incident date ({declared_date}) "
-                f"differs from extracted date "
-                f"({date_value}), evidence: {evidence_id}."
-            )
-
-    # No evidence means insufficient information.
-
-    if not store.evidences:
-
-        return ConsistencyAnalysis(
-            status="ambiguous",
-            issues=[
-                "No evidence available for consistency analysis."
-            ]
-        )
 
     if issues:
-
         return ConsistencyAnalysis(
             status="inconsistent",
             issues=issues
         )
 
-    # Evidence exists but no comparable extracted fields.
-
-    if not pdf_amounts and not pdf_dates:
-
+    if not comparable_amounts:
         return ConsistencyAnalysis(
             status="ambiguous",
             issues=[
-                "Available evidence is insufficient "
-                "to confirm all declared information."
+                "No comparable repair cost was extracted "
+                "from the available PDF evidence."
             ]
         )
 

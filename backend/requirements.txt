@@ -10,3 +10,8 @@ opencv-python-headless
 httpx
 numpy
 onnxruntime
+gliner
+transformers==4.46.3
+torch
+sentencepiece
+protobuf>=7.36.1

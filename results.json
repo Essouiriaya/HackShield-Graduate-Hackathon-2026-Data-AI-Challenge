@@ -1,0 +1,874 @@
+{
+  "claim_id": "CLM-DEMO-001",
+  "status": "needs_human_review",
+  "decision": "human_review_required",
+  "needs_human_review": true,
+  "review_reasons": [
+    "Fraud triage score reached the review threshold.",
+    "A specialized agent requested human review."
+  ],
+  "summary": {
+    "attachments_received": 4,
+    "evidences_collected": 44,
+    "consistency_status": "consistent",
+    "fraud_triage_score": 0.35,
+    "fraud_score_is_probability": false
+  },
+  "agents": [
+    {
+      "agent": "image_agent",
+      "status": "success",
+      "needs_human_review": true,
+      "analyses": [
+        {
+          "source_ref": "damage-left-side.svg",
+          "status": "no_detection",
+          "image_sha256": "03aa8c99f0cdc1b504bebef5ece87b74e827a89b36994b53ad68b03324c00b06",
+          "width": 1200,
+          "height": 700,
+          "detections": [],
+          "review_reasons": [
+            "no_detection",
+            "out_of_training_domain_svg"
+          ]
+        },
+        {
+          "source_ref": "damage-front-bumper.svg",
+          "status": "no_detection",
+          "image_sha256": "474c3c984703798205b19d533a532ead61afa0fde90762547bf572d9c10ea06d",
+          "width": 1200,
+          "height": 700,
+          "detections": [],
+          "review_reasons": [
+            "no_detection",
+            "out_of_training_domain_svg"
+          ]
+        },
+        {
+          "source_ref": "damage-rear-view.svg",
+          "status": "no_detection",
+          "image_sha256": "b59875bd4460195214d7c8d02b4fbe3e450360cc0a663cff3b20fcff01ea76de",
+          "width": 1200,
+          "height": 700,
+          "detections": [],
+          "review_reasons": [
+            "no_detection",
+            "out_of_training_domain_svg"
+          ]
+        }
+      ]
+    },
+    {
+      "agent": "pdf_agent",
+      "status": "success",
+      "needs_human_review": false
+    },
+    {
+      "agent": "form_agent",
+      "status": "success",
+      "needs_human_review": false
+    }
+  ],
+  "errors": [],
+  "evidence_store": {
+    "claim_id": "CLM-DEMO-001",
+    "domain": "auto",
+    "evidences": [
+      {
+        "evidence_id": "ev-form-incident-date",
+        "source_type": "form",
+        "source_ref": "claim.json#/incident_date",
+        "claim": "Declared incident date: 2026-11-17.",
+        "confidence": 1.0,
+        "attributes": {
+          "incident_date": "2026-11-17",
+          "origin": "claim_declaration"
+        }
+      },
+      {
+        "evidence_id": "ev-form-incident-location",
+        "source_type": "form",
+        "source_ref": "claim.json#/incident_location",
+        "claim": "Declared incident location: Parking public - zone A.",
+        "confidence": 1.0,
+        "attributes": {
+          "incident_location": "Parking public - zone A",
+          "origin": "claim_declaration"
+        }
+      },
+      {
+        "evidence_id": "ev-form-incident-description",
+        "source_type": "form",
+        "source_ref": "claim.json#/incident_description",
+        "claim": "Declared incident description: Choc lateral gauche lors d'une manoeuvre de stationnement..",
+        "confidence": 1.0,
+        "attributes": {
+          "incident_description": "Choc lateral gauche lors d'une manoeuvre de stationnement.",
+          "origin": "claim_declaration"
+        }
+      },
+      {
+        "evidence_id": "ev-form-estimated-amount",
+        "source_type": "form",
+        "source_ref": "claim.json#/estimated_amount_eur",
+        "claim": "Declared estimated amount: 1850.0 EUR.",
+        "confidence": 1.0,
+        "attributes": {
+          "estimated_amount_eur": 1850.0,
+          "origin": "claim_declaration"
+        }
+      },
+      {
+        "evidence_id": "ev-form-policy-id",
+        "source_type": "form",
+        "source_ref": "claim.json#/policy_id",
+        "claim": "Declared policy ID: POL-SYN-001.",
+        "confidence": 1.0,
+        "attributes": {
+          "policy_id": "POL-SYN-001",
+          "origin": "claim_declaration"
+        }
+      },
+      {
+        "evidence_id": "ev-form-policy-coverage",
+        "source_type": "form",
+        "source_ref": "claim.json#/declared_coverage",
+        "claim": "Declared coverage: dommages collision.",
+        "confidence": 1.0,
+        "attributes": {
+          "declared_coverage": "dommages collision",
+          "origin": "claim_declaration"
+        }
+      },
+      {
+        "evidence_id": "ev-form-deductible",
+        "source_type": "form",
+        "source_ref": "claim.json#/deductible_eur",
+        "claim": "Declared deductible: 300.0 EUR.",
+        "confidence": 1.0,
+        "attributes": {
+          "deductible_eur": 300.0,
+          "origin": "claim_declaration"
+        }
+      },
+      {
+        "evidence_id": "ev-image-damage-left-side-03aa8c99f0-none",
+        "source_type": "image",
+        "source_ref": "damage-left-side.svg",
+        "claim": "Aucun dommage détecté par le modèle au seuil utilisé ; cela ne prouve pas l'absence de dommage.",
+        "confidence": 0.0,
+        "attributes": {
+          "status": "no_detection",
+          "image_sha256": "03aa8c99f0cdc1b504bebef5ece87b74e827a89b36994b53ad68b03324c00b06",
+          "image_width": 1200,
+          "image_height": 700,
+          "model_name": "vehide-yolo26s-seg",
+          "model_version": "2026.12.10",
+          "model_sha256": "e2f0acba18c926744d9cd759156995ed699327f34f21c77d572102fe3588428b",
+          "confidence_threshold": 0.253,
+          "zone": "not_assessed",
+          "vehicle_part": "not_assessed",
+          "severity": "not_assessed",
+          "needs_human_review": true,
+          "review_reasons": [
+            "no_detection",
+            "out_of_training_domain_svg"
+          ]
+        }
+      },
+      {
+        "evidence_id": "ev-image-damage-front-bumper-474c3c9847-none",
+        "source_type": "image",
+        "source_ref": "damage-front-bumper.svg",
+        "claim": "Aucun dommage détecté par le modèle au seuil utilisé ; cela ne prouve pas l'absence de dommage.",
+        "confidence": 0.0,
+        "attributes": {
+          "status": "no_detection",
+          "image_sha256": "474c3c984703798205b19d533a532ead61afa0fde90762547bf572d9c10ea06d",
+          "image_width": 1200,
+          "image_height": 700,
+          "model_name": "vehide-yolo26s-seg",
+          "model_version": "2026.12.10",
+          "model_sha256": "e2f0acba18c926744d9cd759156995ed699327f34f21c77d572102fe3588428b",
+          "confidence_threshold": 0.253,
+          "zone": "not_assessed",
+          "vehicle_part": "not_assessed",
+          "severity": "not_assessed",
+          "needs_human_review": true,
+          "review_reasons": [
+            "no_detection",
+            "out_of_training_domain_svg"
+          ]
+        }
+      },
+      {
+        "evidence_id": "ev-image-damage-rear-view-b59875bd44-none",
+        "source_type": "image",
+        "source_ref": "damage-rear-view.svg",
+        "claim": "Aucun dommage détecté par le modèle au seuil utilisé ; cela ne prouve pas l'absence de dommage.",
+        "confidence": 0.0,
+        "attributes": {
+          "status": "no_detection",
+          "image_sha256": "b59875bd4460195214d7c8d02b4fbe3e450360cc0a663cff3b20fcff01ea76de",
+          "image_width": 1200,
+          "image_height": 700,
+          "model_name": "vehide-yolo26s-seg",
+          "model_version": "2026.12.10",
+          "model_sha256": "e2f0acba18c926744d9cd759156995ed699327f34f21c77d572102fe3588428b",
+          "confidence_threshold": 0.253,
+          "zone": "not_assessed",
+          "vehicle_part": "not_assessed",
+          "severity": "not_assessed",
+          "needs_human_review": true,
+          "review_reasons": [
+            "no_detection",
+            "out_of_training_domain_svg"
+          ]
+        }
+      },
+      {
+        "evidence_id": "ev-pdf-2a0fd88249677c7d",
+        "source_type": "pdf",
+        "source_ref": "repair-estimate.txt",
+        "claim": "VC-01",
+        "confidence": 0.7565991878509521,
+        "attributes": {
+          "label": "vehicle model",
+          "page": 1,
+          "start": 86,
+          "end": 91,
+          "chunk": 1,
+          "model": "GLiNER"
+        }
+      },
+      {
+        "evidence_id": "ev-pdf-57a6a87236b7ad4c",
+        "source_type": "pdf",
+        "source_ref": "repair-estimate.txt",
+        "claim": "aile avant gauche",
+        "confidence": 0.6107760071754456,
+        "attributes": {
+          "label": "damaged vehicle component",
+          "page": 1,
+          "start": 98,
+          "end": 115,
+          "chunk": 1,
+          "model": "GLiNER"
+        }
+      },
+      {
+        "evidence_id": "ev-pdf-0699da177d2cea4b",
+        "source_type": "pdf",
+        "source_ref": "repair-estimate.txt",
+        "claim": "portiere avant gauche",
+        "confidence": 0.5792986750602722,
+        "attributes": {
+          "label": "damaged vehicle component",
+          "page": 1,
+          "start": 119,
+          "end": 140,
+          "chunk": 1,
+          "model": "GLiNER"
+        }
+      },
+      {
+        "evidence_id": "ev-pdf-71f16de6e6af3374",
+        "source_type": "pdf",
+        "source_ref": "repair-estimate.txt",
+        "claim": "1850 EUR",
+        "confidence": 0.47339972853660583,
+        "attributes": {
+          "label": "repair cost",
+          "page": 1,
+          "start": 160,
+          "end": 168,
+          "chunk": 1,
+          "model": "GLiNER"
+        }
+      },
+      {
+        "evidence_id": "ev-pdf-a229a11c31f8695c",
+        "source_type": "pdf",
+        "source_ref": "repair-estimate.txt",
+        "claim": "2026-11-18",
+        "confidence": 0.7151904702186584,
+        "attributes": {
+          "label": "incident date",
+          "page": 1,
+          "start": 184,
+          "end": 194,
+          "chunk": 1,
+          "model": "GLiNER"
+        }
+      },
+      {
+        "evidence_id": "ev-form-8cd8fefc5d19074a",
+        "source_type": "form",
+        "source_ref": "repair-estimate.txt#page=1",
+        "claim": "DOCUMENT",
+        "confidence": 0.9088502526283264,
+        "attributes": {
+          "label": "B-HEADER",
+          "page": 1,
+          "word_index": 0,
+          "bounding_box": [
+            55,
+            54,
+            186,
+            77
+          ],
+          "model": "LayoutLMv3-FUNSD"
+        }
+      },
+      {
+        "evidence_id": "ev-form-2d62563ce22ec2ab",
+        "source_type": "form",
+        "source_ref": "repair-estimate.txt#page=1",
+        "claim": "SYNTHETIQUE",
+        "confidence": 0.956449568271637,
+        "attributes": {
+          "label": "I-HEADER",
+          "page": 1,
+          "word_index": 1,
+          "bounding_box": [
+            203,
+            54,
+            385,
+            77
+          ],
+          "model": "LayoutLMv3-FUNSD"
+        }
+      },
+      {
+        "evidence_id": "ev-form-da07c0f246e326b2",
+        "source_type": "form",
+        "source_ref": "repair-estimate.txt#page=1",
+        "claim": "-",
+        "confidence": 0.9851188063621521,
+        "attributes": {
+          "label": "I-HEADER",
+          "page": 1,
+          "word_index": 2,
+          "bounding_box": [
+            401,
+            54,
+            418,
+            77
+          ],
+          "model": "LayoutLMv3-FUNSD"
+        }
+      },
+      {
+        "evidence_id": "ev-form-85f9d5bb6d8f131f",
+        "source_type": "form",
+        "source_ref": "repair-estimate.txt#page=1",
+        "claim": "DEVIS",
+        "confidence": 0.9856753945350647,
+        "attributes": {
+          "label": "I-HEADER",
+          "page": 1,
+          "word_index": 3,
+          "bounding_box": [
+            434,
+            54,
+            517,
+            77
+          ],
+          "model": "LayoutLMv3-FUNSD"
+        }
+      },
+      {
+        "evidence_id": "ev-form-a9a255059a665ad7",
+        "source_type": "form",
+        "source_ref": "repair-estimate.txt#page=1",
+        "claim": "DE",
+        "confidence": 0.9838932752609253,
+        "attributes": {
+          "label": "I-HEADER",
+          "page": 1,
+          "word_index": 4,
+          "bounding_box": [
+            533,
+            54,
+            566,
+            77
+          ],
+          "model": "LayoutLMv3-FUNSD"
+        }
+      },
+      {
+        "evidence_id": "ev-form-4d88054e65edd90a",
+        "source_type": "form",
+        "source_ref": "repair-estimate.txt#page=1",
+        "claim": "REPARATION",
+        "confidence": 0.9818707704544067,
+        "attributes": {
+          "label": "I-HEADER",
+          "page": 1,
+          "word_index": 5,
+          "bounding_box": [
+            583,
+            54,
+            748,
+            77
+          ],
+          "model": "LayoutLMv3-FUNSD"
+        }
+      },
+      {
+        "evidence_id": "ev-form-44fa3fb15387f4d7",
+        "source_type": "form",
+        "source_ref": "repair-estimate.txt#page=1",
+        "claim": "Reference:",
+        "confidence": 0.9803619384765625,
+        "attributes": {
+          "label": "B-QUESTION",
+          "page": 1,
+          "word_index": 6,
+          "bounding_box": [
+            55,
+            76,
+            220,
+            99
+          ],
+          "model": "LayoutLMv3-FUNSD"
+        }
+      },
+      {
+        "evidence_id": "ev-form-6436ee0ddb71d6db",
+        "source_type": "form",
+        "source_ref": "repair-estimate.txt#page=1",
+        "claim": "DEV-001",
+        "confidence": 0.9553235173225403,
+        "attributes": {
+          "label": "B-ANSWER",
+          "page": 1,
+          "word_index": 7,
+          "bounding_box": [
+            236,
+            76,
+            352,
+            99
+          ],
+          "model": "LayoutLMv3-FUNSD"
+        }
+      },
+      {
+        "evidence_id": "ev-form-48edb96596d6a6d4",
+        "source_type": "form",
+        "source_ref": "repair-estimate.txt#page=1",
+        "claim": "Vehicule:",
+        "confidence": 0.988556444644928,
+        "attributes": {
+          "label": "B-QUESTION",
+          "page": 1,
+          "word_index": 8,
+          "bounding_box": [
+            55,
+            98,
+            203,
+            121
+          ],
+          "model": "LayoutLMv3-FUNSD"
+        }
+      },
+      {
+        "evidence_id": "ev-form-620f33ab3f5b28fb",
+        "source_type": "form",
+        "source_ref": "repair-estimate.txt#page=1",
+        "claim": "modele",
+        "confidence": 0.9464468359947205,
+        "attributes": {
+          "label": "B-ANSWER",
+          "page": 1,
+          "word_index": 9,
+          "bounding_box": [
+            220,
+            98,
+            318,
+            121
+          ],
+          "model": "LayoutLMv3-FUNSD"
+        }
+      },
+      {
+        "evidence_id": "ev-form-fc88829ececab4a7",
+        "source_type": "form",
+        "source_ref": "repair-estimate.txt#page=1",
+        "claim": "fictif",
+        "confidence": 0.9737252593040466,
+        "attributes": {
+          "label": "I-ANSWER",
+          "page": 1,
+          "word_index": 10,
+          "bounding_box": [
+            335,
+            98,
+            434,
+            121
+          ],
+          "model": "LayoutLMv3-FUNSD"
+        }
+      },
+      {
+        "evidence_id": "ev-form-edd28c2cf4bb4120",
+        "source_type": "form",
+        "source_ref": "repair-estimate.txt#page=1",
+        "claim": "VC-01",
+        "confidence": 0.9569151401519775,
+        "attributes": {
+          "label": "I-ANSWER",
+          "page": 1,
+          "word_index": 11,
+          "bounding_box": [
+            450,
+            98,
+            533,
+            121
+          ],
+          "model": "LayoutLMv3-FUNSD"
+        }
+      },
+      {
+        "evidence_id": "ev-form-cd7c5bfc02e3af73",
+        "source_type": "form",
+        "source_ref": "repair-estimate.txt#page=1",
+        "claim": "Zone:",
+        "confidence": 0.9872856736183167,
+        "attributes": {
+          "label": "B-QUESTION",
+          "page": 1,
+          "word_index": 12,
+          "bounding_box": [
+            55,
+            120,
+            137,
+            143
+          ],
+          "model": "LayoutLMv3-FUNSD"
+        }
+      },
+      {
+        "evidence_id": "ev-form-de724d47ba304030",
+        "source_type": "form",
+        "source_ref": "repair-estimate.txt#page=1",
+        "claim": "aile",
+        "confidence": 0.9178577065467834,
+        "attributes": {
+          "label": "B-ANSWER",
+          "page": 1,
+          "word_index": 13,
+          "bounding_box": [
+            153,
+            120,
+            219,
+            143
+          ],
+          "model": "LayoutLMv3-FUNSD"
+        }
+      },
+      {
+        "evidence_id": "ev-form-4675bb9721b95e46",
+        "source_type": "form",
+        "source_ref": "repair-estimate.txt#page=1",
+        "claim": "avant",
+        "confidence": 0.9748296737670898,
+        "attributes": {
+          "label": "I-ANSWER",
+          "page": 1,
+          "word_index": 14,
+          "bounding_box": [
+            236,
+            120,
+            318,
+            143
+          ],
+          "model": "LayoutLMv3-FUNSD"
+        }
+      },
+      {
+        "evidence_id": "ev-form-466a3109b54ce608",
+        "source_type": "form",
+        "source_ref": "repair-estimate.txt#page=1",
+        "claim": "gauche",
+        "confidence": 0.9762907028198242,
+        "attributes": {
+          "label": "I-ANSWER",
+          "page": 1,
+          "word_index": 15,
+          "bounding_box": [
+            335,
+            120,
+            434,
+            143
+          ],
+          "model": "LayoutLMv3-FUNSD"
+        }
+      },
+      {
+        "evidence_id": "ev-form-9c8ef791a425d4ab",
+        "source_type": "form",
+        "source_ref": "repair-estimate.txt#page=1",
+        "claim": "et",
+        "confidence": 0.9885905385017395,
+        "attributes": {
+          "label": "I-ANSWER",
+          "page": 1,
+          "word_index": 16,
+          "bounding_box": [
+            450,
+            120,
+            484,
+            143
+          ],
+          "model": "LayoutLMv3-FUNSD"
+        }
+      },
+      {
+        "evidence_id": "ev-form-cc9f18fd394ee5ce",
+        "source_type": "form",
+        "source_ref": "repair-estimate.txt#page=1",
+        "claim": "portiere",
+        "confidence": 0.9929240942001343,
+        "attributes": {
+          "label": "I-ANSWER",
+          "page": 1,
+          "word_index": 17,
+          "bounding_box": [
+            500,
+            120,
+            632,
+            143
+          ],
+          "model": "LayoutLMv3-FUNSD"
+        }
+      },
+      {
+        "evidence_id": "ev-form-4cd12ebcb2e2aa11",
+        "source_type": "form",
+        "source_ref": "repair-estimate.txt#page=1",
+        "claim": "avant",
+        "confidence": 0.9880703687667847,
+        "attributes": {
+          "label": "I-ANSWER",
+          "page": 1,
+          "word_index": 18,
+          "bounding_box": [
+            649,
+            120,
+            731,
+            143
+          ],
+          "model": "LayoutLMv3-FUNSD"
+        }
+      },
+      {
+        "evidence_id": "ev-form-85e53ad8ff7658d8",
+        "source_type": "form",
+        "source_ref": "repair-estimate.txt#page=1",
+        "claim": "gauche",
+        "confidence": 0.9873635172843933,
+        "attributes": {
+          "label": "I-ANSWER",
+          "page": 1,
+          "word_index": 19,
+          "bounding_box": [
+            748,
+            120,
+            847,
+            143
+          ],
+          "model": "LayoutLMv3-FUNSD"
+        }
+      },
+      {
+        "evidence_id": "ev-form-cc6ba1374c9787a3",
+        "source_type": "form",
+        "source_ref": "repair-estimate.txt#page=1",
+        "claim": "Montant",
+        "confidence": 0.9851632714271545,
+        "attributes": {
+          "label": "B-QUESTION",
+          "page": 1,
+          "word_index": 20,
+          "bounding_box": [
+            55,
+            142,
+            170,
+            165
+          ],
+          "model": "LayoutLMv3-FUNSD"
+        }
+      },
+      {
+        "evidence_id": "ev-form-869ffbc8fc4015ee",
+        "source_type": "form",
+        "source_ref": "repair-estimate.txt#page=1",
+        "claim": "total",
+        "confidence": 0.8955026865005493,
+        "attributes": {
+          "label": "I-QUESTION",
+          "page": 1,
+          "word_index": 21,
+          "bounding_box": [
+            187,
+            142,
+            269,
+            165
+          ],
+          "model": "LayoutLMv3-FUNSD"
+        }
+      },
+      {
+        "evidence_id": "ev-form-77bfa490763b9964",
+        "source_type": "form",
+        "source_ref": "repair-estimate.txt#page=1",
+        "claim": "TTC:",
+        "confidence": 0.6739435791969299,
+        "attributes": {
+          "label": "I-QUESTION",
+          "page": 1,
+          "word_index": 22,
+          "bounding_box": [
+            286,
+            142,
+            352,
+            165
+          ],
+          "model": "LayoutLMv3-FUNSD"
+        }
+      },
+      {
+        "evidence_id": "ev-form-a9e7f60d61db169b",
+        "source_type": "form",
+        "source_ref": "repair-estimate.txt#page=1",
+        "claim": "1850",
+        "confidence": 0.8001079559326172,
+        "attributes": {
+          "label": "B-ANSWER",
+          "page": 1,
+          "word_index": 23,
+          "bounding_box": [
+            368,
+            142,
+            434,
+            165
+          ],
+          "model": "LayoutLMv3-FUNSD"
+        }
+      },
+      {
+        "evidence_id": "ev-form-a36bccbaa1c72b5d",
+        "source_type": "form",
+        "source_ref": "repair-estimate.txt#page=1",
+        "claim": "EUR",
+        "confidence": 0.9390336275100708,
+        "attributes": {
+          "label": "I-ANSWER",
+          "page": 1,
+          "word_index": 24,
+          "bounding_box": [
+            451,
+            142,
+            500,
+            165
+          ],
+          "model": "LayoutLMv3-FUNSD"
+        }
+      },
+      {
+        "evidence_id": "ev-form-656ac09331d33afe",
+        "source_type": "form",
+        "source_ref": "repair-estimate.txt#page=1",
+        "claim": "Date",
+        "confidence": 0.9900312423706055,
+        "attributes": {
+          "label": "B-QUESTION",
+          "page": 1,
+          "word_index": 25,
+          "bounding_box": [
+            55,
+            164,
+            121,
+            187
+          ],
+          "model": "LayoutLMv3-FUNSD"
+        }
+      },
+      {
+        "evidence_id": "ev-form-1a6236183fbf39be",
+        "source_type": "form",
+        "source_ref": "repair-estimate.txt#page=1",
+        "claim": "du",
+        "confidence": 0.9769390225410461,
+        "attributes": {
+          "label": "I-QUESTION",
+          "page": 1,
+          "word_index": 26,
+          "bounding_box": [
+            137,
+            164,
+            170,
+            187
+          ],
+          "model": "LayoutLMv3-FUNSD"
+        }
+      },
+      {
+        "evidence_id": "ev-form-a14becfb3b1c46b3",
+        "source_type": "form",
+        "source_ref": "repair-estimate.txt#page=1",
+        "claim": "devis:",
+        "confidence": 0.9775115251541138,
+        "attributes": {
+          "label": "I-QUESTION",
+          "page": 1,
+          "word_index": 27,
+          "bounding_box": [
+            187,
+            164,
+            286,
+            187
+          ],
+          "model": "LayoutLMv3-FUNSD"
+        }
+      },
+      {
+        "evidence_id": "ev-form-c833ca394040017b",
+        "source_type": "form",
+        "source_ref": "repair-estimate.txt#page=1",
+        "claim": "2026-11-18",
+        "confidence": 0.9471487998962402,
+        "attributes": {
+          "label": "B-ANSWER",
+          "page": 1,
+          "word_index": 28,
+          "bounding_box": [
+            302,
+            164,
+            467,
+            187
+          ],
+          "model": "LayoutLMv3-FUNSD"
+        }
+      }
+    ],
+    "fraud": {
+      "score": 0.35,
+      "signals": [
+        "4 evidence item(s) have confidence below 0.50.",
+        "Multiple evidence items reference the same source attachment.",
+        "At least one evidence item requires human review."
+      ]
+    },
+    "consistency": {
+      "status": "consistent",
+      "issues": []
+    }
+  },
+  "limitations": [
+    "The fraud score is a heuristic triage indicator, not a probability.",
+    "No automatic insurance acceptance or rejection is produced.",
+    "Declared policy coverage is not independently verified without contract evidence."
+  ]
+}

@@ -1,4 +1,4 @@
-
+﻿
 import { useState } from "react";
 import {
   ShieldCheck,
@@ -64,7 +64,7 @@ function StatCard({ icon: Icon, label, value, subtitle, color }) {
       </div>
       <div>
         <p className="stat-label">{label}</p>
-        <h2>{value ?? "—"}</h2>
+        <h2>{value ?? "â€”"}</h2>
         <span className="stat-subtitle">{subtitle}</span>
       </div>
     </div>
@@ -101,8 +101,8 @@ function AgentCard({ title, icon: Icon, result }) {
       <p className="agent-description">
         {result?.message ||
           (status === "not_configured"
-            ? "Agent non configuré"
-            : "Analyse des éléments du dossier")}
+            ? "Agent non configurÃ©"
+            : "Analyse des Ã©lÃ©ments du dossier")}
       </p>
 
       <div className="agent-footer">
@@ -136,7 +136,7 @@ function EvidenceTable({ evidences }) {
           <tr>
             <th>Evidence ID</th>
             <th>Source</th>
-            <th>Référence</th>
+            <th>RÃ©fÃ©rence</th>
             <th>Confiance</th>
             <th>Attributs</th>
           </tr>
@@ -154,7 +154,7 @@ function EvidenceTable({ evidences }) {
                 </span>
               </td>
               <td className="reference-cell">
-                {item.source_ref || "—"}
+                {item.source_ref || "â€”"}
               </td>
               <td>
                 <strong>{formatConfidence(item.confidence)}</strong>
@@ -168,7 +168,7 @@ function EvidenceTable({ evidences }) {
                     )
                   }
                 >
-                  Voir détails <ExternalLink size={13} />
+                  Voir dÃ©tails <ExternalLink size={13} />
                 </button>
               </td>
             </tr>
@@ -187,7 +187,7 @@ function AnalysisResult({ result }) {
   const fraud = store.fraud || {};
   const consistency = store.consistency || {};
 
-  const agents = result.agents || {};
+  const agents = Array.isArray(result.agents) ? Object.fromEntries(result.agents.map((agent) => [agent.agent, agent])) : (result.agents || {});
 
   const agentList = [
     {
@@ -217,9 +217,9 @@ function AnalysisResult({ result }) {
       <div className="result-header">
         <div>
           <span className="eyebrow">ANALYSIS REPORT</span>
-          <h2>Résultats de l'analyse</h2>
+          <h2>RÃ©sultats de l'analyse</h2>
           <p>
-            Claim ID: <strong>{result.claim_id || store.claim_id || "—"}</strong>
+            Claim ID: <strong>{result.claim_id || store.claim_id || "â€”"}</strong>
           </p>
         </div>
 
@@ -237,12 +237,12 @@ function AnalysisResult({ result }) {
           <h3>
             {reviewRequired
               ? "Human Review Required"
-              : "Analyse terminée"}
+              : "Analyse terminÃ©e"}
           </h3>
           <p>
             {reviewRequired
-              ? "Ce dossier nécessite une vérification humaine avant toute décision."
-              : "Aucun besoin de revue humaine n'a été signalé par le workflow."}
+              ? "Ce dossier nÃ©cessite une vÃ©rification humaine avant toute dÃ©cision."
+              : "Aucun besoin de revue humaine n'a Ã©tÃ© signalÃ© par le workflow."}
           </p>
         </div>
       </div>
@@ -252,7 +252,7 @@ function AnalysisResult({ result }) {
           icon={Database}
           label="Total Evidences"
           value={evidences.length}
-          subtitle="Collectées par les agents"
+          subtitle="CollectÃ©es par les agents"
           color="blue"
         />
 
@@ -268,7 +268,7 @@ function AnalysisResult({ result }) {
           icon={Activity}
           label="Consistency"
           value={consistency.status || "Unknown"}
-          subtitle={`${consistency.issues?.length || 0} problème(s)`}
+          subtitle={`${consistency.issues?.length || 0} problÃ¨me(s)`}
           color="purple"
         />
 
@@ -285,7 +285,7 @@ function AnalysisResult({ result }) {
         <SectionTitle
           icon={BrainCircuit}
           title="Agents Analysis"
-          description="Résultats des agents spécialisés."
+          description="RÃ©sultats des agents spÃ©cialisÃ©s."
         />
 
         <div className="agents-grid">
@@ -304,7 +304,7 @@ function AnalysisResult({ result }) {
         <SectionTitle
           icon={Database}
           title="Evidence Store"
-          description="Ensemble des preuves extraites et structurées."
+          description="Ensemble des preuves extraites et structurÃ©es."
         />
 
         <EvidenceTable evidences={evidences} />
@@ -315,7 +315,7 @@ function AnalysisResult({ result }) {
           <SectionTitle
             icon={CheckCircle2}
             title="Consistency Checker"
-            description="Vérification de cohérence."
+            description="VÃ©rification de cohÃ©rence."
           />
 
           <StatusBadge status={consistency.status} />
@@ -328,7 +328,7 @@ function AnalysisResult({ result }) {
             </ul>
           ) : (
             <p className="muted-text">
-              Aucun problème signalé.
+              Aucun problÃ¨me signalÃ©.
             </p>
           )}
         </section>
@@ -337,7 +337,7 @@ function AnalysisResult({ result }) {
           <SectionTitle
             icon={ShieldAlert}
             title="Fraud Analyzer"
-            description="Signaux de risque détectés."
+            description="Signaux de risque dÃ©tectÃ©s."
           />
 
           <div className="fraud-score">
@@ -355,7 +355,7 @@ function AnalysisResult({ result }) {
             </ul>
           ) : (
             <p className="muted-text">
-              Aucun signal signalé.
+              Aucun signal signalÃ©.
             </p>
           )}
         </section>
@@ -366,7 +366,7 @@ function AnalysisResult({ result }) {
           <SectionTitle
             icon={AlertTriangle}
             title="Review Reasons"
-            description="Raisons nécessitant une intervention humaine."
+            description="Raisons nÃ©cessitant une intervention humaine."
           />
 
           <ul className="issue-list">
@@ -598,7 +598,7 @@ export default function App() {
               <span className="eyebrow">INSURANCE INTELLIGENCE PLATFORM</span>
               <h2>Automated Claim Verification</h2>
               <p>
-                Analysez les déclarations, détectez les incohérences
+                Analysez les dÃ©clarations, dÃ©tectez les incohÃ©rences
                 et identifiez les signaux de fraude.
               </p>
             </div>
@@ -656,7 +656,7 @@ export default function App() {
                 disabled={loading}
               >
                 <Activity size={15} />
-                Lancer l'analyse du dossier de démonstration
+                Lancer l'analyse du dossier de dÃ©monstration
                 <ChevronRight size={15} />
               </button>
             </div>
@@ -685,42 +685,42 @@ export default function App() {
               <SectionTitle
                 icon={Car}
                 title="Informations du Claim"
-                description="Informations déclarées dans le dossier."
+                description="Informations dÃ©clarÃ©es dans le dossier."
               />
 
               <div className="claim-grid">
                 <div className="claim-field">
                   <span>Claim ID</span>
-                  <strong>{claim.claim_id || "—"}</strong>
+                  <strong>{claim.claim_id || "â€”"}</strong>
                 </div>
 
                 <div className="claim-field">
                   <span>Domain</span>
-                  <strong>{claim.domain || "—"}</strong>
+                  <strong>{claim.domain || "â€”"}</strong>
                 </div>
 
                 <div className="claim-field">
                   <span>Date incident</span>
-                  <strong>{incident.date || "—"}</strong>
+                  <strong>{incident.date || "â€”"}</strong>
                 </div>
 
                 <div className="claim-field">
                   <span>Lieu</span>
-                  <strong>{incident.location || "—"}</strong>
+                  <strong>{incident.location || "â€”"}</strong>
                 </div>
 
                 <div className="claim-field">
-                  <span>Montant déclaré</span>
+                  <span>Montant dÃ©clarÃ©</span>
                   <strong>
                     {incident.estimated_amount_eur != null
                       ? `${incident.estimated_amount_eur} EUR`
-                      : "—"}
+                      : "â€”"}
                   </strong>
                 </div>
 
                 <div className="claim-field">
                   <span>Policy ID</span>
-                  <strong>{policy.policy_id || "—"}</strong>
+                  <strong>{policy.policy_id || "â€”"}</strong>
                 </div>
               </div>
 
@@ -746,7 +746,7 @@ export default function App() {
                     ))}
                   </div>
                 ) : (
-                  <p className="muted-text">Aucune pièce jointe.</p>
+                  <p className="muted-text">Aucune piÃ¨ce jointe.</p>
                 )}
               </div>
             </section>
@@ -766,13 +766,13 @@ export default function App() {
               <h3>Bienvenue sur VeriClaim</h3>
               <p>
                 Chargez un dossier pour consulter ses informations
-                ou lancez directement l'analyse de démonstration.
+                ou lancez directement l'analyse de dÃ©monstration.
               </p>
             </div>
           )}
 
           <footer className="footer">
-            <span>© 2026 VeriClaim — Intelligent Insurance Claims</span>
+            <span>Â© 2026 VeriClaim â€” Intelligent Insurance Claims</span>
             <span>Powered by AI & Computer Vision</span>
           </footer>
         </div>
@@ -780,3 +780,4 @@ export default function App() {
     </div>
   );
 }
+

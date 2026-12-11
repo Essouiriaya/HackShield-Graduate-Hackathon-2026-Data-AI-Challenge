@@ -24,7 +24,7 @@ from app.models.evidence import Evidence
 
 logger = logging.getLogger(__name__)
 
-DEFAULT_MODEL_DIR = Path(__file__).resolve().parents[2] / "models" / "image_agent"
+DEFAULT_MODEL_DIR = Path(__file__).resolve().parents[1] / "models" / "image_agent"
 RASTER_FORMATS = {"JPEG", "PNG", "WEBP", "BMP"}
 RASTER_SUFFIXES = {".jpg", ".jpeg", ".png", ".webp", ".bmp"}
 MASK_CHANNELS = 32

@@ -14,3 +14,7 @@ participants-email-list*.txt
 # VehiDE dataset - keep local, do not commit
 data/vehide/*
 !data/vehide/README.md
+
+backend/app/models/gliner_general_ner/model.safetensors
+
+backend/app/models/

@@ -7,4 +7,6 @@ python-multipart
 pymupdf
 pillow
 opencv-python-headless
-httpx2
+httpx
+numpy
+onnxruntime

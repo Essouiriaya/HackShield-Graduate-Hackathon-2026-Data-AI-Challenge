@@ -13,8 +13,10 @@ def create_evidence_store(claim_id: str) -> EvidenceStore:
             "signals": []
         },
         consistency={
-            "status": "consistent",
-            "issues": []
+            "status": "ambiguous",
+            "issues": [
+                "Consistency analysis not performed yet."
+            ]
         }
     )
 
@@ -23,12 +25,13 @@ def add_evidence(
     store: EvidenceStore,
     evidence: Evidence
 ) -> EvidenceStore:
-    """Add an evidence produced by an agent."""
 
-    if any(
-        item.evidence_id == evidence.evidence_id
+    existing_ids = {
+        item.evidence_id
         for item in store.evidences
-    ):
+    }
+
+    if evidence.evidence_id in existing_ids:
         raise ValueError(
             f"Duplicate evidence ID: {evidence.evidence_id}"
         )
@@ -38,7 +41,25 @@ def add_evidence(
     return store
 
 
-def export_evidence_store(store: EvidenceStore) -> dict:
-    """Export the EvidenceStore as a JSON-compatible dictionary."""
+def add_many(
+    store: EvidenceStore,
+    evidences: list[Evidence]
+) -> list[str]:
+
+    errors = []
+
+    for evidence in evidences:
+        try:
+            add_evidence(store, evidence)
+
+        except ValueError as exc:
+            errors.append(str(exc))
+
+    return errors
+
+
+def export_evidence_store(
+    store: EvidenceStore
+) -> dict:
 
     return store.model_dump(mode="json")

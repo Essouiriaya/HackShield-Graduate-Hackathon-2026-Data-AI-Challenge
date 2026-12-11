@@ -1,75 +1,138 @@
-# VeriClaim Hackathon
 
-VeriClaim est un prototype de tri et d'arbitrage de sinistres d'assurance. Le systeme recoit un dossier de sinistre automobile et produit une decision traceable, un score de risque de fraude et un projet de lettre.
+# HackShield – VeriClaim
+### Graduate Hackathon 2026 | Data & AI Challenge
 
-Ce depot est le kit de depart des equipes. Il contient le sujet, le perimetre recommande, les contrats d'echange, un dossier de demonstration et la grille d'evaluation.
+VeriClaim is a prototype AI-assisted insurance claim analysis system. It combines three specialized agents to process claim documents and extract information that can support insurance claim assessment.
 
-## Demarrage rapide
+## Project Overview
 
-1. Lire [BRIEF.md](BRIEF.md), puis choisir un niveau d'ambition.
-2. Prendre connaissance du contrat [contracts/evidence-store.schema.json](contracts/evidence-store.schema.json).
-3. Executer la chaine sur [data/sample-claim](data/sample-claim/).
-4. Mesurer le resultat avec [EVALUATION.md](EVALUATION.md).
-5. Pour noter les equipes, suivre [EVALUATOR_GUIDE.md](EVALUATOR_GUIDE.md).
-6. Completer [SUBMISSION.md](SUBMISSION.md) avant la soutenance.
-7. Pour le workflow des branches et les acces directs, suivre [COLLABORATION.md](COLLABORATION.md).
-8. Pour les resultats et metriques a fournir, suivre [RESULTS_EXPECTATIONS.md](RESULTS_EXPECTATIONS.md).
+The prototype integrates three agents:
 
-## Travail demande aux equipes
+- **Image Agent:** Processes claim images and performs image-based analysis.
+- **PDF Agent:** Extracts information from PDF documents.
+- **Form Agent:** Processes structured claim form information.
 
-Construire un prototype qui transforme un dossier de sinistre automobile en decision exploitable et verifiable.
+An orchestrator coordinates the agents, collects their outputs, and produces a consolidated analysis.
 
-Le prototype doit au minimum :
-
-- recevoir et valider un dossier de sinistre ;
-- analyser au moins deux modalites, par exemple formulaire + image ou formulaire + document ;
-- produire des conclusions structurees dans l'EvidenceStore ;
-- rechercher les clauses pertinentes du contrat et citer les preuves utilisees ;
-- calculer un score de risque de fraude avec des signaux explicables ;
-- prendre une decision ou orienter le dossier vers une revue humaine ;
-- gerer au moins un fichier manquant, une information contradictoire ou une sortie invalide ;
-- fournir une demonstration, des tests et des mesures ;
-- documenter les choix techniques, les limites, la latence et le cout estime.
-
-Les equipes peuvent choisir le niveau de base, intermediaire ou avance decrit dans [BRIEF.md](BRIEF.md). Elles doivent privilegier une chaine complete et mesuree plutot qu'une couverture superficielle de toutes les modalites.
-
-## Dataset principal recommande
-
-Le projet recommande **VehiDE** pour l'analyse des dommages automobiles. Il contient environ 13 945 photos haute resolution et plus de 32 000 instances annotees. La page du dataset indique une licence Apache 2.0. Les instructions de telechargement reproductibles sont dans [data/vehide/README.md](data/vehide/README.md).
-
-Les images ne sont pas incluses dans GitHub en raison de leur taille ; chaque equipe les telecharge localement.
-
-Le pack de cas synthetiques inclut aussi des declarations, polices, clauses de contrat et resultats attendus pour tester le flux complet : [data/synthetic-dataset/README.md](data/synthetic-dataset/README.md).
-
-
-
-## Principes non negociables
-
-- Les donnees de demonstration sont synthetiques : ne jamais deposer de donnees personnelles reelles.
-- L'arbitre ne lit que l'EvidenceStore, jamais les pieces brutes.
-- Toute affirmation de decision doit citer un `evidence_id` existant.
-- Une sortie invalide doit etre rejetee explicitement et rester observable.
-- Les secrets restent dans un fichier `.env` local et ne sont jamais commites.
-
-## Structure
+## Architecture
 
 ```text
-BRIEF.md                 Sujet et objectifs
-ARCHITECTURE.md          Architecture cible et flux de demo
-DATASETS.md              Donnees autorisees et regles de confidentialite
-EVALUATION.md            Mesures et grille de notation
-SUBMISSION.md            Checklist de rendu des equipes
-EVALUATOR_GUIDE.md       Procedure de notation commune
-contracts/               Contrats JSON de l'interface entre agents
-data/sample-claim/       Dossier synthetique de demonstration
-data/synthetic-dataset/  Cas, polices et contrat synthetiques
-data/vehide/             Instructions pour le dataset image principal
+                 Insurance Claim
+                        |
+                        v
+                  Orchestrator
+                        |
+          +-------------+-------------+
+          |             |             |
+          v             v             v
+      Image Agent   PDF Agent    Form Agent
+          |             |             |
+          +-------------+-------------+
+                        |
+                        v
+                 Evidence Store
+                        |
+                        v
+             Consistency & Fraud Analysis
+                        |
+                        v
+                Consolidated Result
+                        |
+                        v
+                  JSON Output
 ```
 
-## Services optionnels
+## Technologies
 
-Une implementation locale est acceptable. Les services suivants sont facultatifs : un fournisseur LLM, Supabase pour la persistance et Langfuse pour la tracabilite. Les equipes doivent documenter leurs choix et les limites de leur prototype.
+- Python
+- FastAPI
+- React
+- Vite
+- PyTorch / Transformers
+- ONNX Runtime
+- Pydantic
 
-## Licence des donnees
+## Running the Project
 
-Chaque equipe doit verifier la licence des jeux de donnees externes utilises et l'indiquer dans sa presentation. Le dossier `data/sample-claim` est synthetique et fourni uniquement pour la demonstration.
+### 1. Backend
+
+Open a terminal:
+
+```powershell
+cd backend
+pip install -r requirements.txt
+uvicorn app.main:app --reload
+```
+
+The API will be available at:
+
+`http://127.0.0.1:8000`
+
+API documentation:
+
+`http://127.0.0.1:8000/docs`
+
+### 2. Frontend
+
+Open another terminal:
+
+```powershell
+cd frontend
+npm install
+npm run dev
+```
+
+The dashboard will be available at:
+
+`http://localhost:5173`
+
+## Demo Execution
+
+To run the integrated workflow on the demo claim:
+
+```powershell
+cd backend
+python -c "from app.main import orchestrator; import json; result = orchestrator.run_claim('CLM-DEMO-001'); print(json.dumps(result, indent=2, ensure_ascii=False, default=str))"
+```
+
+The generated workflow result is also provided in the repository:
+
+`results.json`
+
+## Current Implementation Status
+
+### Implemented and tested
+
+- Integration of the Image, PDF, and Form agents.
+- Backend orchestration of the three agents.
+- Evidence collection and structured storage.
+- Consistency and heuristic fraud analysis.
+- FastAPI endpoints for claim analysis.
+- React dashboard for displaying analysis results.
+- Successful execution of the demo claim.
+- JSON export of the consolidated workflow result.
+
+### Not yet completed
+
+This repository contains a working prototype, not a complete implementation of all challenge requirements.
+
+The following tasks remain:
+
+- Processing and validating all four required synthetic test cases.
+- Implementing the final standardized decision output (`example-decision.json`).
+- Completing the required evidence citation validation.
+- Evaluating the system against the challenge's expected results.
+- Producing quantitative evaluation metrics.
+- Measuring execution latency and processing costs.
+- Completing degraded-input and perturbation tests.
+- Further validating the agents on different claim scenarios.
+
+## Important Notes
+
+The provided `results.json` contains the actual output of the integrated demo workflow. It is not the final standardized insurance decision format required by the challenge.
+
+Fraud scores and consistency results are prototype-level indicators and should not be interpreted as definitive insurance decisions or confirmed fraud probabilities. Human review remains necessary.
+
+## Project Status
+
+**Functional prototype – further development and challenge validation required.**
